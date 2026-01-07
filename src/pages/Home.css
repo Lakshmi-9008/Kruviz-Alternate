@@ -1,0 +1,248 @@
+.home-page {
+  font-family: 'Poppins', sans-serif;
+  color: #333;
+  padding-top: 80px; /* space for fixed navbar */
+}
+
+
+/* Modern Hero Section */
+.hero {
+  height: 60vh;
+  /* background image now comes from inline style in Home.js */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+
+.hero {
+  position: relative;  /* ← Creates stacking context */
+}
+
+
+.hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 1;  /* ← Overlay under content */
+}
+
+
+.hero-content {
+  position: relative;
+  z-index: 2;  /* ← Hero content on top */
+}
+
+
+
+.hero h1 {
+  font-size: 4rem;
+  letter-spacing: 8px;
+  margin: 0;
+}
+
+
+.hero p {
+  font-size: 1.2rem;
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+
+/* Filter Tabs */
+.category-tabs {
+  display: flex;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+
+.tab {
+  background: none;
+  border: 1px solid #ddd;
+  padding: 10px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+  color: rgb(18, 27, 80);
+}
+
+
+.tab.active,
+.tab:hover {
+  background: rgb(18, 27, 80);
+  color: white;
+  border-color: rgb(18, 27, 80);
+}
+
+
+/* Elegant Product Cards */
+.showroom-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 40px;
+  padding: 0 8% 80px;
+}
+
+
+.product-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  transition: 0.4s ease;
+  position: relative;  /* ← ADD THIS LINE */
+}
+
+
+.product-card:hover {
+  transform: translateY(-10px);
+}
+
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+
+.product-card:hover .image-wrapper img {
+  transform: scale(1.05);
+}
+
+
+
+.image-wrapper {
+  position: relative;
+  height: 350px;
+}
+
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+.category-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: rgb(18, 27, 80);
+}
+
+
+.product-info {
+  padding: 25px;
+  text-align: center;
+}
+
+
+.product-info h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  color: rgb(18, 27, 80);
+}
+
+
+.sub-cat {
+  color: #888;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+
+.description {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 15px 0;
+}
+
+
+.view-detail {
+  background: transparent;
+  border: 1px solid rgb(18, 27, 80);
+  color: rgb(18, 27, 80);
+  padding: 10px 25px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+
+.view-detail:hover {
+  background: rgb(18, 27, 80);
+  color: white;
+}
+
+
+
+/* OUT OF STOCK OVERLAY */
+.out-of-stock-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border-radius: 15px;
+}
+
+
+.out-of-stock-text {
+  background: #ff5252;  
+  color: white;
+  padding: 15px 30px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+
+/* Darken image when out of stock */
+.product-card:has(.out-of-stock-badge) .image-wrapper img {
+  opacity: 0.5;
+}
+
+
+/* Disabled button style */
+.view-detail:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background: #e0e0e0;
+  border-color: #999;
+  color: #666;
+}
+
+
+.out-of-stock-badge {
+  position: absolute;  /* ← Only affects its card */
+  z-index: 10;         /* ← Higher than other elements */
+}
+
+
+.category-badge {
+  z-index: 5;  /* ← Lower than out-of-stock */
+}
